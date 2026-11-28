@@ -130,7 +130,9 @@ export default function Contact() {
                 <div>
                   <h3>Téléphone</h3>
                   <p>
-                    <a href="tel:+32471284870">{apiState.data?.phone}</a>
+                    <a href={`tel:${apiState.data?.phone}`}>
+                      {apiState.data?.phone}
+                    </a>
                   </p>
                 </div>
               </article>

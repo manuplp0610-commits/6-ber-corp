@@ -58,11 +58,17 @@ export default function Info() {
           <div className="info-icon">📍</div>
           <div>
             <div className="info-label">Adresse</div>
-            <div className="info-value">
-              {apiState.data?.adress?.rue}, {apiState.data?.adress?.numero}
-              <br />
-              {apiState.data?.adress?.cp} {apiState.data?.adress?.ville}
-            </div>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Av.+de+la+Closeraie+22%2F2%2C+4000+Liège&travelmode=driving"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="info-value">
+                {apiState.data?.adress?.rue}, {apiState.data?.adress?.numero}
+                <br />
+                {apiState.data?.adress?.cp} {apiState.data?.adress?.ville}
+              </div>
+            </a>
           </div>
         </div>
 

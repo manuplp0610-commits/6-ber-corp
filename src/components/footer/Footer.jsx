@@ -192,13 +192,27 @@ export default function Footer() {
 
           <ul>
             <li>{apiState.data?.openHoursCut}</li>
-            <li>
-              {apiState.data?.adress?.rue} {apiState.data?.adress?.numero},
-              <br />
-              {apiState.data?.adress?.cp} {apiState.data?.adress?.ville}
-            </li>
-            <li>{apiState.data?.phone}</li>
-            <li>{apiState.data?.mail}</li>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Av.+de+la+Closeraie+22%2F2%2C+4000+Liège&travelmode=driving"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <li>
+                {apiState.data?.adress?.rue} {apiState.data?.adress?.numero},
+                <br />
+                {apiState.data?.adress?.cp} {apiState.data?.adress?.ville}
+              </li>
+            </a>
+            <a href={`tel:${apiState.data?.phone}`} className="info-value">
+              <li>{apiState.data?.phone}</li>
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=6ber.corp@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <li>{apiState.data?.mail}</li>
+            </a>
           </ul>
         </div>
       </div>
