@@ -66,7 +66,14 @@ export default function ProductDetails() {
           className="product-details-image"
           onClick={() => setIsImageOpen(true)}
         >
-          <img src={product.image} alt={product.name} />
+          <img
+            src={
+              article.image
+                ? `https://api-hf41.onrender.com${article.image}`
+                : ""
+            }
+            alt={article.name}
+          />
         </div>
 
         <div className="product-details-content">
