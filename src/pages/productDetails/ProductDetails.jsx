@@ -48,7 +48,7 @@ export default function ProductDetails() {
   }
 
   if (!product) {
-    navigate("/noFound");
+    return null;
   }
 
   return (
@@ -68,11 +68,11 @@ export default function ProductDetails() {
         >
           <img
             src={
-              article.image
-                ? `https://api-hf41.onrender.com${article.image}`
+              product.image
+                ? `https://api-hf41.onrender.com${product.image}`
                 : ""
             }
-            alt={article.name}
+            alt={product.name}
           />
         </div>
 
@@ -137,6 +137,7 @@ export default function ProductDetails() {
           </div>
         </div>
       </section>
+
       {isImageOpen && (
         <div className="image-lightbox" onClick={() => setIsImageOpen(false)}>
           <button
@@ -149,13 +150,14 @@ export default function ProductDetails() {
           </button>
 
           <img
-            src={product.image}
+            src={`https://api-hf41.onrender.com${product.image}`}
             alt={product.name}
             className="image-lightbox-img"
             onClick={(event) => event.stopPropagation()}
           />
         </div>
       )}
+
       <section className="product-description">
         <h2>Description</h2>
 
