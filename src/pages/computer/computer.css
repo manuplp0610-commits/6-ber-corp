@@ -54,7 +54,10 @@
   color: #ffffff;
   font-size: 2.1rem;
 }
-
+.loader-container {
+  display: flex;
+  justify-content: center;
+}
 /* =================================
    INTRODUCTION
 ================================= */

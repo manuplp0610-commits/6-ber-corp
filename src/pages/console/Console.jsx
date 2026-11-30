@@ -3,6 +3,7 @@ import HeaderPages from "../../components/headerPages/HeaderPages";
 import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGamepad } from "@fortawesome/free-solid-svg-icons";
+import { ClipLoader } from "react-spinners";
 
 export default function Console() {
   const [apiState, setApiState] = useState({
@@ -12,6 +13,7 @@ export default function Console() {
   });
 
   useEffect(() => {
+    setApiState((prev) => ({ ...prev, loading: true }));
     fetch("https://api-hf41.onrender.com/api/console")
       .then((res) => {
         if (!res.ok) {
@@ -39,7 +41,11 @@ export default function Console() {
   let content = null;
 
   if (apiState.loading) {
-    content = <p>Chargement du menu...</p>;
+    content = (
+      <div className="loader-container">
+        <ClipLoader color="#ff6600" size={50} />
+      </div>
+    );
   } else if (apiState.error) {
     content = <p>Une erreur est survenue lors du chargement du menu.</p>;
   } else if (!apiState.data?.length) {
@@ -74,7 +80,7 @@ export default function Console() {
           </div>
 
           <span className="console-status">
-            {apiState.data?.length ?? 0} plateforme
+            {apiState.data?.length ?? 0} console
             {apiState.data?.length > 1 ? "s" : ""} disponible
             {apiState.data?.length > 1 ? "s" : ""}
           </span>

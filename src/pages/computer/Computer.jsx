@@ -3,6 +3,7 @@ import HeaderPages from "../../components/headerPages/HeaderPages";
 import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComputer } from "@fortawesome/free-solid-svg-icons";
+import { ClipLoader } from "react-spinners";
 
 export default function Computer() {
   const [apiState, setApiState] = useState({
@@ -12,6 +13,7 @@ export default function Computer() {
   });
 
   useEffect(() => {
+    setApiState((prev) => ({ ...prev, loading: true }));
     fetch("https://api-hf41.onrender.com/api/computer")
       .then((res) => {
         if (!res.ok) {
@@ -39,7 +41,11 @@ export default function Computer() {
   let content = null;
 
   if (apiState.loading) {
-    content = <p>Chargement des PC...</p>;
+    content = (
+      <div className="loader-container">
+        <ClipLoader color="#ff6600" size={50} />
+      </div>
+    );
   } else if (apiState.error) {
     content = <p>Une erreur est survenue lors du chargement des PC.</p>;
   } else if (!apiState.data?.length) {
@@ -76,7 +82,7 @@ export default function Computer() {
 
           <span className="pc-status">
             {apiState.data?.length > 0 && apiState.data[0]?.numbers} PC
-            Disponibles sur place
+            Disponibles
           </span>
         </div>
 

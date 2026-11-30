@@ -4,6 +4,7 @@ import HeaderPages from "../../components/headerPages/HeaderPages";
 import { Link } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import Article from "../../components/article/Article";
+import { ClipLoader } from "react-spinners";
 
 export default function Shop() {
   // Appel fetch
@@ -85,24 +86,34 @@ export default function Shop() {
   // Affichage des articles
 
   let content = "";
-  let first = 1;
-  let last = 10;
-
-  if (apiState.loading) content = "Chargement...";
+  const [pagination, setPagination] = useState({
+    first: 0,
+    last: 9,
+  });
+  if (apiState.loading)
+    content = (
+      <div className="loader-container">
+        <ClipLoader color="#ff6600" size={50} />
+      </div>
+    );
   else if (apiState.error) content = "Une erreur est survenue";
   else if (filteredArticles.length > 0) {
     content = (
       <ul>
-        {filteredArticles.splice(first, last).map((item) => (
-          <li key={item.id}>
-            <Article article={item} />
-          </li>
-        ))}
+        {filteredArticles
+          .slice(pagination.first, pagination.last)
+          .map((item) => (
+            <li key={item.id}>
+              <Article article={item} />
+            </li>
+          ))}
       </ul>
     );
   } else if (apiState.data?.length >= 0) {
     content = "Aucun article disponible";
   }
+  console.log(pagination);
+  console.log();
 
   return (
     <section className="shop-page">
@@ -207,7 +218,7 @@ export default function Shop() {
             </h2>
           </div>
 
-          <p>{filteredArticles.length} articles disponibles</p>
+          <p>{apiState.data?.length} articles disponibles</p>
         </motion.div>
       </section>
 
@@ -279,16 +290,52 @@ export default function Shop() {
       </div>
 
       {/* Articles */}
-      <div>
-        <p>
-          Articles entre {first} et {last}
-        </p>
+      <div className="shop-pagination">
+        {pagination.first !== 0 && (
+          <button
+            onClick={() =>
+              setPagination({
+                first: pagination.first - 10,
+                last: pagination.last - 10,
+              })
+            }
+            className="pagination-arrow pagination-arrow-left"
+          >
+            &#8592; Précédent
+          </button>
+        )}
+
+        <div className="pagination-info">
+          <span>Articles</span>
+          <strong>
+            {pagination.first + 1} - {pagination.last + 1}
+          </strong>
+          <span>sur {filteredArticles.length}</span>
+        </div>
+
+        <button
+          onClick={() =>
+            setPagination({
+              first: pagination.first + 10,
+              last: pagination.last + 10,
+            })
+          }
+          className="pagination-arrow pagination-arrow-right"
+        >
+          Suivant &#8594;
+        </button>
       </div>
       <div className="articles-content">{content}</div>
-      <div>
-        <p>
-          Articles entre {first} et {last}
-        </p>
+      <div className="shop-pagination">
+        <button className="pagination-arrow">&#8592; Précédent</button>
+
+        <div className="pagination-info">
+          <span>Articles</span>
+          <strong>1 - 10</strong>
+          <span>sur {apiState.data?.length}</span>
+        </div>
+
+        <button className="pagination-arrow">Suivant &#8594;</button>
       </div>
     </section>
   );

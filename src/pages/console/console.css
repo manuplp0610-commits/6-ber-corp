@@ -25,7 +25,10 @@
   position: relative;
   z-index: 1;
 }
-
+.loader-container {
+  display: flex;
+  justify-content: center;
+}
 /* =================================
    ELEMENTS COMMUNS
 ================================= */
