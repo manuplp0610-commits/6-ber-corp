@@ -105,7 +105,7 @@ export default function ProductDetails() {
             </div>
 
             <div>
-              <span>Marque</span>
+              <span>Univers</span>
               <strong>{product.brand}</strong>
             </div>
 

@@ -73,11 +73,11 @@ export default function Console() {
             <h2>Choisissez votre console</h2>
           </div>
 
-          <p>
+          <span className="console-status">
             {apiState.data?.length ?? 0} plateforme
             {apiState.data?.length > 1 ? "s" : ""} disponible
             {apiState.data?.length > 1 ? "s" : ""}
-          </p>
+          </span>
         </div>
 
         {content ? (

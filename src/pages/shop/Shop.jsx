@@ -85,7 +85,7 @@ export default function Shop() {
   // Affichage des articles
 
   let content = "";
-  let first = 0;
+  let first = 1;
   let last = 10;
 
   if (apiState.loading) content = "Chargement...";
@@ -93,7 +93,7 @@ export default function Shop() {
   else if (filteredArticles.length > 0) {
     content = (
       <ul>
-        {filteredArticles.map((item) => (
+        {filteredArticles.splice(first, last).map((item) => (
           <li key={item.id}>
             <Article article={item} />
           </li>
@@ -279,8 +279,17 @@ export default function Shop() {
       </div>
 
       {/* Articles */}
-
+      <div>
+        <p>
+          Articles entre {first} et {last}
+        </p>
+      </div>
       <div className="articles-content">{content}</div>
+      <div>
+        <p>
+          Articles entre {first} et {last}
+        </p>
+      </div>
     </section>
   );
 }

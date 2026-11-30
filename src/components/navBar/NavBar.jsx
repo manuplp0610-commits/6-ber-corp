@@ -108,7 +108,7 @@ export default function NavBar({ variant = "default" }) {
           }
           aria-expanded={openLog}
         >
-          <FontAwesomeIcon icon={isLoggedIn ? faUserSlash : faUser} />
+          <FontAwesomeIcon icon={isLoggedIn ? faUser : faUserSlash} />
         </button>
         {openLog && (
           <div className="log-li">
@@ -229,7 +229,7 @@ export default function NavBar({ variant = "default" }) {
                 }
                 aria-expanded={isLoggedIn ? openMobileLog : undefined}
               >
-                <FontAwesomeIcon icon={isLoggedIn ? faUserSlash : faUser} />
+                <FontAwesomeIcon icon={isLoggedIn ? faUser : faUserSlash} />
               </button>
 
               {openMobileLog && isLoggedIn && (

@@ -76,7 +76,7 @@ export default function Computer() {
 
           <span className="pc-status">
             {apiState.data?.length > 0 && apiState.data[0]?.numbers} PC
-            Disponible sur place
+            Disponibles sur place
           </span>
         </div>
 

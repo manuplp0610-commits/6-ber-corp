@@ -132,7 +132,15 @@
 /* =================================
    CONSOLES
 ================================= */
-
+.console-status {
+  padding: 8px 12px;
+  color: #aeb0ba;
+  background: #1d202b;
+  border: 1px solid #333644;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
 .console-list {
   display: flex;
   flex-direction: column;
