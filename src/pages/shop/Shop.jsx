@@ -18,6 +18,12 @@ export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState("tout");
   const [sortPrice, setSortPrice] = useState("pertinence");
 
+  const resetFilters = () => {
+    setSelectedUniverse("tout");
+    setSelectedCategory("tout");
+    setSortPrice("pertinence");
+  };
+
   useEffect(() => {
     setApiState((prev) => ({ ...prev, loading: true }));
 
@@ -259,6 +265,15 @@ export default function Shop() {
             </button>
           ))}
         </div>
+      </div>
+      <div>
+        {(selectedUniverse !== "tout" ||
+          selectedCategory !== "tout" ||
+          sortPrice !== "pertinence") && (
+          <button className="btn-reset-filters" onClick={resetFilters}>
+            Reset filtres
+          </button>
+        )}
       </div>
 
       {/* Articles */}

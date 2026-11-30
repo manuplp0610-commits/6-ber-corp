@@ -50,7 +50,8 @@ export default function ProductDetails() {
   if (!product) {
     return null;
   }
-
+  console.log("Produit :", product);
+  console.log("Condition :", product.condition);
   return (
     <main className="product-details">
       <button
@@ -81,20 +82,6 @@ export default function ProductDetails() {
 
           <h1>{product.name}</h1>
 
-          <div className="product-details-rating">
-            <div className="product-stars">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <FontAwesomeIcon
-                  key={star}
-                  icon={faStar}
-                  className={star <= product.rating ? "star active" : "star"}
-                />
-              ))}
-            </div>
-
-            <span>{product.rating}/5</span>
-          </div>
-
           <p className="product-details-short-description">
             {product.shortDescription}
           </p>
@@ -104,13 +91,10 @@ export default function ProductDetails() {
           <div className="product-stock">
             <FontAwesomeIcon icon={faBoxOpen} />
 
-            {product.stock > 0 ? (
-              <span>
-                En stock — {product.stock} disponible
-                {product.stock > 1 ? "s" : ""}
-              </span>
+            {product.stock ? (
+              <span>Disponible en boutique</span>
             ) : (
-              <span>Rupture de stock</span>
+              <span>Diponible sur commande</span>
             )}
           </div>
 
@@ -126,13 +110,8 @@ export default function ProductDetails() {
             </div>
 
             <div>
-              <span>Collection</span>
-              <strong>{product.collection}</strong>
-            </div>
-
-            <div>
               <span>État</span>
-              <strong>{product.condition}</strong>
+              <strong>{product.condition ? "Neuf" : "Occasion"}</strong>
             </div>
           </div>
         </div>
@@ -182,21 +161,6 @@ export default function ProductDetails() {
             <span>Poids</span>
             <strong>{product.weight}</strong>
           </div>
-
-          <div>
-            <span>Univers</span>
-            <strong>{product.univers}</strong>
-          </div>
-        </div>
-      </section>
-
-      <section className="product-tags">
-        <h2>Tags</h2>
-
-        <div className="tags-list">
-          {product.tags?.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
         </div>
       </section>
     </main>
