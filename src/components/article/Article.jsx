@@ -11,16 +11,16 @@ export default function Article({ article = {} }) {
     >
       <article className="article-card">
         <div className="article-image-container">
-          <img
-            src={
-              article.image
-                ? `https://api-hf41.onrender.com${article.image}`
-                : ""
-            }
-            alt={article.name}
-            className="article-image"
-            loading="lazy"
-          />
+          {article.image ? (
+            <img
+              src={`https://api-hf41.onrender.com${article.image}`}
+              alt={article.name}
+              className="article-image"
+              loading="lazy"
+            />
+          ) : (
+            <p>Image indisponible</p>
+          )}
         </div>
 
         <div className="article-info">

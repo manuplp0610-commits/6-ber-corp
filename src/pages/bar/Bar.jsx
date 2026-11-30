@@ -88,55 +88,55 @@ export default function Bar() {
           {/* =========================
               À BOIRE
           ========================= */}
+          <div className="bar-menu-category">
+            <div className="bar-category-header">
+              <span className="bar-kicker">À boire</span>
 
-          <div className="bar-category-header">
-            <span className="bar-kicker">À boire</span>
+              <h2>Petite soif ?</h2>
+            </div>
 
-            <h2>Petite soif ?</h2>
-          </div>
+            <div className="bar-subcategory">
+              <h3>Sans alcool</h3>
 
-          <div className="bar-subcategory">
-            <h3>Sans alcool</h3>
+              <div className="bar-items">
+                {apiState.data?.drink
+                  ?.filter((item) => item.alcool === false)
+                  .map((item) => (
+                    <div className="bar-item" key={item.id}>
+                      <div className="bar-item-info">
+                        <h4>{item.name}</h4>
+                        <p>{item.description}</p>
+                      </div>
 
-            <div className="bar-items">
-              {apiState.data?.drink
-                ?.filter((item) => item.alcool === false)
-                .map((item) => (
-                  <div className="bar-item" key={item.id}>
-                    <div className="bar-item-info">
-                      <h4>{item.name}</h4>
-                      <p>{item.description}</p>
+                      <span className="bar-item-line"></span>
+
+                      <strong className="bar-item-price">{item.price} €</strong>
                     </div>
+                  ))}
+              </div>
+            </div>
 
-                    <span className="bar-item-line"></span>
+            <div className="bar-subcategory">
+              <h3>Avec alcool</h3>
 
-                    <strong className="bar-item-price">{item.price} €</strong>
-                  </div>
-                ))}
+              <div className="bar-items">
+                {apiState.data?.drink
+                  ?.filter((item) => item.alcool === true)
+                  .map((item) => (
+                    <div className="bar-item" key={item.id}>
+                      <div className="bar-item-info">
+                        <h4>{item.name}</h4>
+                        <p>{item.description}</p>
+                      </div>
+
+                      <span className="bar-item-line"></span>
+
+                      <strong className="bar-item-price">{item.price} €</strong>
+                    </div>
+                  ))}
+              </div>
             </div>
           </div>
-
-          <div className="bar-subcategory">
-            <h3>Avec alcool</h3>
-
-            <div className="bar-items">
-              {apiState.data?.drink
-                ?.filter((item) => item.alcool === true)
-                .map((item) => (
-                  <div className="bar-item" key={item.id}>
-                    <div className="bar-item-info">
-                      <h4>{item.name}</h4>
-                      <p>{item.description}</p>
-                    </div>
-
-                    <span className="bar-item-line"></span>
-
-                    <strong className="bar-item-price">{item.price} €</strong>
-                  </div>
-                ))}
-            </div>
-          </div>
-
           {/* =========================
               À MANGER
           ========================= */}

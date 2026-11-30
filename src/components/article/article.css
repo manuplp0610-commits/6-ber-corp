@@ -38,6 +38,9 @@
   background:
     radial-gradient(circle at center, rgba(255, 153, 0, 0.13), transparent 62%),
     #101118;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .article-image-container::after {

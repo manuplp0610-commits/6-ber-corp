@@ -218,8 +218,8 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        © 2026 6Ber-Corp. Tous droits réservés. Website created by{" "}
-        <a href="#">Nova Dev</a>
+        © 2026 6Ber-Corp. Tous droits réservés. Site web créé par{" "}
+        <a href="#">Neboria Development</a>
       </div>
     </footer>
   );

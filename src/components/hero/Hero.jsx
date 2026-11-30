@@ -67,7 +67,7 @@ export default function Hero() {
         animate="visible"
       >
         <motion.h1 className="hero-eyebrow" variants={heroItem}>
-          6 Ber Corp - Bar geek à Liège
+          6 Ber Corp - Bar TCG à Liège
         </motion.h1>
 
         <motion.p className="hero-tagline" variants={heroItem}>

@@ -116,10 +116,14 @@
 }
 
 .section-heading p {
-  margin: 0;
-  color: #a7a9b5;
-  font-size: 0.96rem;
-  line-height: 1.8;
+  padding: 8px 12px;
+  color: #aeb0ba;
+  background: #1d202b;
+  border: 1px solid #333644;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: 180px;
 }
 
 /* =========================

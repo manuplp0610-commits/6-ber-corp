@@ -38,7 +38,7 @@ export default function Login() {
       <section className="login-card">
         <div className="login-header">
           <h1>Connexion</h1>
-          <p>Accédez à votre espace administrateur.</p>
+          <p>Accédez à votre espace utilisateur.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
