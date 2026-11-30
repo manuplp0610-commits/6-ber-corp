@@ -85,13 +85,15 @@ export default function Shop() {
   // Affichage des articles
 
   let content = "";
+  let first = 0;
+  let last = 10;
 
   if (apiState.loading) content = "Chargement...";
   else if (apiState.error) content = "Une erreur est survenue";
   else if (filteredArticles.length > 0) {
     content = (
       <ul>
-        {filteredArticles.splice(1, 10).map((item) => (
+        {filteredArticles.splice(first, last).map((item) => (
           <li key={item.id}>
             <Article article={item} />
           </li>
