@@ -93,7 +93,7 @@ export default function Shop() {
   else if (filteredArticles.length > 0) {
     content = (
       <ul>
-        {filteredArticles.splice(first, last).map((item) => (
+        {filteredArticles.map((item) => (
           <li key={item.id}>
             <Article article={item} />
           </li>
