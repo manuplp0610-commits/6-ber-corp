@@ -231,6 +231,7 @@ export default function Shop() {
             value={selectedUniverse}
             onChange={(e) => {
               setSelectedUniverse(e.target.value);
+              setPagination({ first: 0, last: 12 });
             }}
           >
             {universes.map((item) => (
@@ -249,6 +250,7 @@ export default function Shop() {
             value={sortPrice}
             onChange={(e) => {
               setSortPrice(e.target.value);
+              setPagination({ first: 0, last: 12 });
             }}
           >
             <option value="pertinence">Pertinence</option>
