@@ -88,7 +88,7 @@ export default function Shop() {
   let content = "";
   const [pagination, setPagination] = useState({
     first: 0,
-    last: 10,
+    last: 12,
   });
   const tenArticles = filteredArticles.slice(pagination.first, pagination.last);
   if (apiState.loading)
@@ -111,8 +111,6 @@ export default function Shop() {
   } else if (apiState.data?.length >= 0) {
     content = "Aucun article disponible";
   }
-  console.log(pagination);
-  console.log(tenArticles.length);
   return (
     <section className="shop-page">
       <HeaderPages
@@ -247,7 +245,10 @@ export default function Shop() {
           <select
             id="shop-sort"
             value={sortPrice}
-            onChange={(e) => setSortPrice(e.target.value)}
+            onChange={(e) => {
+              setSortPrice(e.target.value);
+              setPagination({ first: 0, last: 12 });
+            }}
           >
             <option value="pertinence">Pertinence</option>
             <option value="price-asc">Prix croissant</option>
@@ -270,7 +271,10 @@ export default function Shop() {
               className={`category-button ${
                 selectedCategory === item ? "active" : ""
               }`}
-              onClick={() => setSelectedCategory(item)}
+              onClick={() => {
+                setSelectedCategory(item);
+                setPagination({ first: 0, last: 12 });
+              }}
             >
               {item === "tout" ? "Toutes" : item}
             </button>
@@ -293,8 +297,8 @@ export default function Shop() {
           <button
             onClick={() =>
               setPagination({
-                first: pagination.first - 10,
-                last: pagination.last - 10,
+                first: pagination.first - 12,
+                last: pagination.last - 12,
               })
             }
             className="pagination-arrow pagination-arrow-left"
@@ -306,16 +310,19 @@ export default function Shop() {
         <div className="pagination-info">
           <span>Articles</span>
           <strong>
-            {pagination.first + 1} - {pagination.last}
+            {pagination.first + 1} -{" "}
+            {pagination.last < filteredArticles.length
+              ? pagination.last
+              : filteredArticles.length}
           </strong>
           <span>sur {filteredArticles.length}</span>
         </div>
-        {tenArticles.length == 10 && (
+        {tenArticles.length == 12 && (
           <button
             onClick={() =>
               setPagination({
-                first: pagination.first + 10,
-                last: pagination.last + 10,
+                first: pagination.first + 12,
+                last: pagination.last + 12,
               })
             }
             className="pagination-arrow pagination-arrow-right"
@@ -330,8 +337,8 @@ export default function Shop() {
           <button
             onClick={() =>
               setPagination({
-                first: pagination.first - 10,
-                last: pagination.last - 10,
+                first: pagination.first - 12,
+                last: pagination.last - 12,
               })
             }
             className="pagination-arrow pagination-arrow-left"
@@ -343,22 +350,26 @@ export default function Shop() {
         <div className="pagination-info">
           <span>Articles</span>
           <strong>
-            {pagination.first + 1} - {pagination.last}
+            {pagination.first + 1} -{" "}
+            {pagination.last < filteredArticles.length
+              ? pagination.last
+              : filteredArticles.length}
           </strong>
           <span>sur {filteredArticles.length}</span>
         </div>
-
-        <button
-          onClick={() =>
-            setPagination({
-              first: pagination.first + 10,
-              last: pagination.last + 10,
-            })
-          }
-          className="pagination-arrow pagination-arrow-right"
-        >
-          Suivant &#8594;
-        </button>
+        {tenArticles.length == 12 && (
+          <button
+            onClick={() =>
+              setPagination({
+                first: pagination.first + 12,
+                last: pagination.last + 12,
+              })
+            }
+            className="pagination-arrow pagination-arrow-right"
+          >
+            Suivant &#8594;
+          </button>
+        )}
       </div>
     </section>
   );
