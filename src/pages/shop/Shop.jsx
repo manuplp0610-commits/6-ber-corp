@@ -88,8 +88,9 @@ export default function Shop() {
   let content = "";
   const [pagination, setPagination] = useState({
     first: 0,
-    last: 9,
+    last: 10,
   });
+  const tenArticles = filteredArticles.slice(pagination.first, pagination.last);
   if (apiState.loading)
     content = (
       <div className="loader-container">
@@ -100,21 +101,18 @@ export default function Shop() {
   else if (filteredArticles.length > 0) {
     content = (
       <ul>
-        {filteredArticles
-          .slice(pagination.first, pagination.last)
-          .map((item) => (
-            <li key={item.id}>
-              <Article article={item} />
-            </li>
-          ))}
+        {tenArticles.map((item) => (
+          <li key={item.id}>
+            <Article article={item} />
+          </li>
+        ))}
       </ul>
     );
   } else if (apiState.data?.length >= 0) {
     content = "Aucun article disponible";
   }
   console.log(pagination);
-  console.log();
-
+  console.log(tenArticles.length);
   return (
     <section className="shop-page">
       <HeaderPages
@@ -308,7 +306,44 @@ export default function Shop() {
         <div className="pagination-info">
           <span>Articles</span>
           <strong>
-            {pagination.first + 1} - {pagination.last + 1}
+            {pagination.first + 1} - {pagination.last}
+          </strong>
+          <span>sur {filteredArticles.length}</span>
+        </div>
+        {tenArticles.length == 10 && (
+          <button
+            onClick={() =>
+              setPagination({
+                first: pagination.first + 10,
+                last: pagination.last + 10,
+              })
+            }
+            className="pagination-arrow pagination-arrow-right"
+          >
+            Suivant &#8594;
+          </button>
+        )}
+      </div>
+      <div className="articles-content">{content}</div>
+      <div className="shop-pagination">
+        {pagination.first !== 0 && (
+          <button
+            onClick={() =>
+              setPagination({
+                first: pagination.first - 10,
+                last: pagination.last - 10,
+              })
+            }
+            className="pagination-arrow pagination-arrow-left"
+          >
+            &#8592; Précédent
+          </button>
+        )}
+
+        <div className="pagination-info">
+          <span>Articles</span>
+          <strong>
+            {pagination.first + 1} - {pagination.last}
           </strong>
           <span>sur {filteredArticles.length}</span>
         </div>
@@ -324,18 +359,6 @@ export default function Shop() {
         >
           Suivant &#8594;
         </button>
-      </div>
-      <div className="articles-content">{content}</div>
-      <div className="shop-pagination">
-        <button className="pagination-arrow">&#8592; Précédent</button>
-
-        <div className="pagination-info">
-          <span>Articles</span>
-          <strong>1 - 10</strong>
-          <span>sur {apiState.data?.length}</span>
-        </div>
-
-        <button className="pagination-arrow">Suivant &#8594;</button>
       </div>
     </section>
   );

@@ -585,7 +585,7 @@
   }
 
   .pagination-arrow-left {
-    transform: translateX(-105px);
+    transform: translateX(-110px);
   }
 
   .pagination-arrow-right {
@@ -593,7 +593,7 @@
   }
 
   .pagination-arrow-left:hover {
-    transform: translateX(-105px) translateY(-2px);
+    transform: translateX(-110px) translateY(-2px);
   }
 
   .pagination-arrow-right:hover {
@@ -649,7 +649,7 @@
 .articles-content {
   max-width: 1170px;
   margin: 0 auto;
-  padding: 0 20px 100px;
+  padding: 0 20px;
 }
 
 .articles-content ul {
