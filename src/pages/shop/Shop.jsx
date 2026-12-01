@@ -229,7 +229,9 @@ export default function Shop() {
           <select
             id="shop-universe"
             value={selectedUniverse}
-            onChange={(e) => setSelectedUniverse(e.target.value)}
+            onChange={(e) => {
+              setSelectedUniverse(e.target.value);
+            }}
           >
             {universes.map((item) => (
               <option key={item} value={item}>
@@ -247,13 +249,12 @@ export default function Shop() {
             value={sortPrice}
             onChange={(e) => {
               setSortPrice(e.target.value);
-              setPagination({ first: 0, last: 12 });
             }}
           >
             <option value="pertinence">Pertinence</option>
             <option value="price-asc">Prix croissant</option>
             <option value="price-desc">Prix décroissant</option>
-            <option value="popularity">Popularité</option>
+            {/* <option value="popularity">Popularité</option> */}
           </select>
         </div>
       </div>
